@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+
   <!-- META ANTI-CACHE AGAR BROWSER SELALU UPDATE DATA TERBARU -->
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
@@ -13,13 +13,13 @@
 
   <!-- LOGO -->
   <link rel="icon" type="image/png" href="icon3.png">
-  
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,6 +27,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -58,77 +59,103 @@
       transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .product-card:hover {
+    html.dark .product-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 15px 30px -10px rgba(255, 255, 255, 0.12), 0 0 20px rgba(255, 255, 255, 0.15);
       border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    html:not(.dark) .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.12), 0 0 20px rgba(0, 0, 0, 0.08);
+      border-color: rgba(0, 0, 0, 0.25);
     }
 
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
-    .custom-scrollbar::-webkit-scrollbar-track {
+    html.dark .custom-scrollbar::-webkit-scrollbar-track {
       background: #09090b;
     }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
+    html:not(.dark) .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f4f4f5;
+    }
+    html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #27272a;
       border-radius: 9999px;
     }
+    html:not(.dark) .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
     .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #3f3f46;
+      background: #52525b;
     }
   </style>
 </head>
-<body class="bg-black text-zinc-100 font-sans min-h-screen flex flex-col antialiased selection:bg-white selection:text-black">
+<body class="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 font-sans min-h-screen flex flex-col antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-black transition-colors duration-300">
 
   <!-- TAMPILAN ATAS -->
-  <header class="border-b border-zinc-900 bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40">
+  <header class="border-b border-zinc-200 dark:border-zinc-900 bg-white/85 dark:bg-zinc-950/80 backdrop-blur-md sticky top-0 z-40 transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      
+
       <!-- OFFICIAL WEBSITE BY ARISPLRFIFTEEN -->
       <div class="flex items-center gap-3">
         <div class="flex items-center">
-          <img src="icon2.png" alt="FLIX" class="h-20 sm:h-24 w-auto object-contain" onerror="this.src='https://placehold.co/120x40/111/fff?text=FLIX'">
+          <img src="icon2.png" alt="FLIX" class="h-16 sm:h-20 w-auto object-contain" onerror="this.src='https://placehold.co/120x40/111/fff?text=FLIX'">
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white leading-none">
             Official Website
           </h1>
-          <p class="text-[11px] font-mono text-zinc-400 mt-0.5">by arisplrfifteen</p>
+          <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 mt-0.5">by arisplrfifteen</p>
         </div>
       </div>
-      
-      <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
-        
+
+      <div class="w-full sm:w-auto flex flex-wrap items-center justify-between sm:justify-end gap-2 sm:gap-3">
+
         <!-- PENGUNJUNG -->
-        <div class="flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-3 py-1.5 rounded-xl">
-          <i data-lucide="users" class="w-4 h-4 text-blue-400"></i>
+        <div class="flex items-center gap-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 rounded-xl">
+          <i data-lucide="users" class="w-4 h-4 text-blue-500 dark:text-blue-400"></i>
           <div class="text-left sm:text-right">
             <p class="text-[10px] text-zinc-500 font-mono leading-none">Pengunjung</p>
-            <p class="text-xs font-bold text-white font-mono leading-none mt-0.5" id="visitorCountDisplay">0</p>
+            <p class="text-xs font-bold text-zinc-900 dark:text-white font-mono leading-none mt-0.5" id="visitorCountDisplay">0</p>
           </div>
         </div>
 
-        <div class="text-right hidden sm:block">
+        <div class="text-right hidden md:block">
           <p class="text-xs text-zinc-500 font-mono">Total Produk</p>
-          <p class="text-sm font-bold text-white font-sans" id="totalCountDisplay">0 Produk</p>
+          <p class="text-sm font-bold text-zinc-900 dark:text-white font-sans" id="totalCountDisplay">0 Produk</p>
         </div>
 
+        <!-- TOGGLE MODE GELAP / TERANG -->
+        <button
+          id="btnToggleTheme"
+          type="button"
+          aria-label="Ganti Mode Gelap atau Terang"
+          class="px-3 py-2 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-200 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <i id="themeIcon" data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+          <span id="themeLabel" class="hidden sm:inline">Terang</span>
+        </button>
+
         <!-- BUTTON KERANJANG -->
-        <button 
-          id="btnOpenCart" 
-          class="relative px-4 py-2 bg-white hover:bg-zinc-200 text-black font-extrabold text-xs font-mono rounded-xl transition flex items-center gap-2 shadow-lg shadow-white/5 active:scale-95 cursor-pointer"
+        <button
+          id="btnOpenCart"
+          type="button"
+          class="relative px-4 py-2 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-black font-extrabold text-xs font-mono rounded-xl transition flex items-center gap-2 shadow-lg shadow-black/5 dark:shadow-white/5 active:scale-95 cursor-pointer"
         >
           <i data-lucide="shopping-cart" class="w-4 h-4"></i>
           <span>Keranjang</span>
-          <span id="cartBadge" class="hidden px-2 py-0.5 bg-black text-white text-[10px] rounded-full font-bold ml-1">0</span>
+          <span id="cartBadge" class="hidden px-2 py-0.5 bg-white dark:bg-black text-black dark:text-white text-[10px] rounded-full font-bold ml-1">0</span>
         </button>
 
         <!-- BUTTON ADMIN -->
-        <button 
-          id="btnToggleAdmin" 
-          class="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white rounded-xl transition flex items-center gap-2 cursor-pointer"
+        <button
+          id="btnToggleAdmin"
+          type="button"
+          class="px-4 py-2 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white rounded-xl transition flex items-center gap-2 cursor-pointer"
         >
           <i data-lucide="settings" class="w-4 h-4"></i>
           <span>Admin</span>
@@ -139,31 +166,31 @@
   </header>
 
   <!-- POP UP PROMOSI / INFORMASI OTOMATIS -->
-  <div id="promoModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative">
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+  <div id="promoModal" class="fixed inset-0 z-50 hidden bg-black/70 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl relative">
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
         <div class="flex items-center gap-2">
-          <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
-          <span id="promoBadge" class="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider">Notification</span>
+          <i data-lucide="bell" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
+          <span id="promoBadge" class="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Notification</span>
         </div>
-        <button id="btnClosePromo" class="text-zinc-500 hover:text-white p-1 rounded-lg cursor-pointer transition">
+        <button id="btnClosePromo" type="button" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white p-1 rounded-lg cursor-pointer transition">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
       <div class="space-y-3">
-        <div id="promoImgWrapper" class="relative w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-video hidden">
+        <div id="promoImgWrapper" class="relative w-full rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 aspect-video hidden">
           <img id="promoImg" src="" class="w-full h-full object-cover">
         </div>
-        <h2 id="promoTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h2>
-        <p id="promoDesc" class="text-xs text-zinc-300 leading-relaxed font-sans whitespace-pre-line"></p>
+        <h2 id="promoTitle" class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white leading-snug"></h2>
+        <p id="promoDesc" class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed font-sans whitespace-pre-line"></p>
         <div id="promoActionWrapper" class="pt-2 hidden">
-          <a 
-            id="promoActionBtn" 
-            href="#" 
-            target="_blank" 
+          <a
+            id="promoActionBtn"
+            href="#"
+            target="_blank"
             rel="noopener noreferrer"
-            class="w-full py-2.5 bg-white hover:bg-zinc-200 text-black font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-white/5 cursor-pointer"
+            class="w-full py-2.5 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-black font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"
           >
             <span id="promoBtnText">Lihat Informasi</span>
             <i data-lucide="external-link" class="w-4 h-4"></i>
@@ -174,86 +201,118 @@
   </div>
 
   <!-- POP UP ADMIN -->
-  <div id="adminSection" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
-      
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="settings" class="w-5 h-5 text-zinc-400"></i>
-            <span>Log In Admin</span>
-          </h2>
-          <p class="text-xs text-zinc-500 mt-0.5">arisplrfifteen | Official Store</p>
-        </div>
-        <button id="btnCloseAdmin" class="text-zinc-500 hover:text-white p-1 rounded-lg cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
+  <div id="adminSection" class="fixed inset-0 z-50 hidden bg-black/70 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl relative max-h-[90vh] overflow-y-auto custom-scrollbar">
 
-      <!-- PASSWORD LOCK SCREEN -->
-      <div id="adminAuthBox" class="py-6 text-center space-y-4 max-w-sm mx-auto">
-        <p class="text-xs font-mono text-zinc-400">Log In Admin</p>
-        <div class="flex gap-2">
-          <input 
-            type="password" 
-            id="adminPassInput" 
-            placeholder="Masukkan Password" 
-            class="w-full px-4 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-sm font-mono text-center focus:outline-none focus:border-white text-white"
-          >
-          <button 
-            id="btnUnlockAdmin" 
-            class="px-5 py-2.5 bg-white text-black text-xs font-bold font-mono rounded-xl hover:bg-zinc-200 transition cursor-pointer"
-          >
-            BUKA
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="github" class="w-5 h-5 text-zinc-600 dark:text-zinc-400"></i>
+            <span>Log In Admin (GitHub Token)</span>
+          </h2>
+          <p class="text-xs text-zinc-500 mt-0.5">arisplrfifteen | Verifikasi akses via GitHub API</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnLogoutAdmin" type="button" class="hidden px-3 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 text-[11px] font-mono font-bold rounded-xl transition cursor-pointer">
+            Keluar
+          </button>
+          <button id="btnCloseAdmin" type="button" class="text-zinc-500 hover:text-zinc-900 dark:hover:text-white p-1 rounded-lg cursor-pointer">
+            <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
-        <p id="adminAuthMsg" class="text-xs text-red-400 hidden"></p>
+      </div>
+
+      <!-- GITHUB TOKEN LOCK SCREEN -->
+      <div id="adminAuthBox" class="py-6 space-y-4 max-w-md mx-auto">
+        <div class="text-center space-y-1">
+          <p class="text-sm font-bold text-zinc-900 dark:text-white">Masuk Menggunakan GitHub Token</p>
+          <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400">Token divalidasi langsung ke GitHub API &amp; memiliki akses tulis ke repo.</p>
+        </div>
+
+        <div class="space-y-2.5 text-xs font-mono">
+          <div>
+            <label class="block text-zinc-600 dark:text-zinc-400 mb-1">GitHub Personal Access Token (ghp_... / github_pat_...)</label>
+            <input
+              type="password"
+              id="adminTokenInput"
+              placeholder="Masukkan GitHub Token"
+              class="w-full px-4 py-2.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-sm font-mono focus:outline-none focus:border-zinc-900 dark:focus:border-white text-zinc-900 dark:text-white"
+            >
+          </div>
+          <div>
+            <label class="block text-zinc-600 dark:text-zinc-400 mb-1">Repository Target</label>
+            <input
+              type="text"
+              id="adminRepoInput"
+              value="arisplrfifteen/product-arisplrfifteen"
+              class="w-full px-4 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-xs font-mono focus:outline-none focus:border-zinc-900 dark:focus:border-white text-zinc-900 dark:text-white"
+            >
+          </div>
+          <button
+            id="btnUnlockAdmin"
+            type="button"
+            class="w-full py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-bold font-mono rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-200 transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>VERIFIKASI &amp; MASUK</span>
+          </button>
+        </div>
+        <p id="adminAuthMsg" class="text-xs font-mono text-center text-red-600 dark:text-red-400 hidden"></p>
       </div>
 
       <!-- ADMIN CONTROLS -->
       <div id="adminContent" class="hidden space-y-8">
-        
+
+        <!-- STATUS LOGIN GITHUB -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl px-4 py-3 text-xs font-mono">
+          <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span>Login sebagai: <strong id="adminGhUserDisplay">-</strong></span>
+          </div>
+          <span id="adminGhPermDisplay" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 text-[10px]">Write Verified</span>
+        </div>
+
         <!-- PENGATURAN POPUP PROMOSI / INFORMASI -->
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <i data-lucide="megaphone" class="w-4 h-4 text-amber-400"></i>
+        <div class="bg-zinc-100/80 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="megaphone" class="w-4 h-4 text-amber-500 dark:text-amber-400"></i>
               <span>Kelola Popup Promosi / Informasi</span>
             </h3>
             <label class="flex items-center gap-2 cursor-pointer">
-              <span class="text-xs font-mono text-zinc-400">Status Popup:</span>
+              <span class="text-xs font-mono text-zinc-600 dark:text-zinc-400">Status Popup:</span>
               <input type="checkbox" id="promoStatusToggle" class="w-4 h-4 accent-amber-500 cursor-pointer">
             </label>
           </div>
 
           <form id="promoForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 font-mono mb-1">Judul Pengumuman / Promosi *</label>
-              <input type="text" id="inputPromoTitle" placeholder="Contoh: Promo Diskon VST / Info Update Terbaru" class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Judul Pengumuman / Promosi *</label>
+              <input type="text" id="inputPromoTitle" placeholder="Contoh: Promo Diskon VST / Info Update Terbaru" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
 
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 font-mono mb-1">Deskripsi / Teks Informasi *</label>
-              <textarea id="inputPromoDesc" rows="3" placeholder="Tuliskan deskripsi lengkap promosi atau pengumuman di sini..." class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs"></textarea>
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Deskripsi / Teks Informasi *</label>
+              <textarea id="inputPromoDesc" rows="3" placeholder="Tuliskan deskripsi lengkap promosi atau pengumuman di sini..." class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs"></textarea>
             </div>
 
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 font-mono mb-1">URL Gambar (Opsional)</label>
-              <input type="url" id="inputPromoImg" placeholder="https://..." class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">URL Gambar (Opsional)</label>
+              <input type="url" id="inputPromoImg" placeholder="https://..." class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
 
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">Teks Tombol Aksi (Opsional)</label>
-              <input type="text" id="inputPromoBtnText" placeholder="Contoh: Lihat, Download, Buka Link" class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Teks Tombol Aksi (Opsional)</label>
+              <input type="text" id="inputPromoBtnText" placeholder="Contoh: Lihat, Download, Buka Link" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
 
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">Link Tujuan Tombol (Opsional)</label>
-              <input type="url" id="inputPromoBtnUrl" placeholder="https://..." class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Link Tujuan Tombol (Opsional)</label>
+              <input type="url" id="inputPromoBtnUrl" placeholder="https://..." class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
 
             <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
-              <button type="button" id="btnPreviewPromo" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono font-bold rounded-xl transition cursor-pointer">
+              <button type="button" id="btnPreviewPromo" class="px-4 py-2 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs font-mono font-bold rounded-xl transition cursor-pointer">
                 Pratinjau PopUp
               </button>
               <button type="submit" class="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-black text-xs font-mono font-bold rounded-xl transition cursor-pointer">
@@ -265,93 +324,92 @@
         </div>
 
         <!-- KELOLA KATEGORI SAMPLE PASAR-AN -->
-        <div id="sampleCategoryManagerBox" class="bg-zinc-900/60 border border-emerald-500/30 rounded-2xl p-5 space-y-4 hidden">
-          <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
-              <i data-lucide="folder-cog" class="w-4 h-4 text-emerald-400"></i>
+        <div id="sampleCategoryManagerBox" class="bg-zinc-100/80 dark:bg-zinc-900/60 border border-emerald-500/30 rounded-2xl p-5 space-y-4 hidden">
+          <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
+              <i data-lucide="folder-cog" class="w-4 h-4 text-emerald-500 dark:text-emerald-400"></i>
               <span>Kelola Kategori Sample Pasar-an</span>
             </h3>
-            <span class="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-400 rounded-full border border-emerald-500/20">WAV</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full border border-emerald-500/20">WAV</span>
           </div>
 
           <div class="space-y-3">
             <div class="flex gap-2">
               <input type="hidden" id="editSampleCatOriginal" value="">
-              <input 
-                type="text" 
-                id="inputNewSampleCategory" 
-                placeholder="Nama Kategori Baru (Contoh: Synth, Lead, dll)" 
-                class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs focus:outline-none focus:border-emerald-500"
+              <input
+                type="text"
+                id="inputNewSampleCategory"
+                placeholder="Nama Kategori Baru (Contoh: Synth, Lead, dll)"
+                class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs focus:outline-none focus:border-emerald-500"
               >
-              <button 
-                type="button" 
-                id="btnSaveSampleCategory" 
+              <button
+                type="button"
+                id="btnSaveSampleCategory"
                 class="px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-mono font-bold text-xs rounded-xl transition flex-shrink-0 cursor-pointer"
               >
                 Tambah
               </button>
-              <button 
-                type="button" 
-                id="btnCancelSampleCatEdit" 
-                class="hidden px-3 py-2 bg-zinc-800 hover:bg-zinc-700 text-white font-mono text-xs rounded-xl transition flex-shrink-0 cursor-pointer"
+              <button
+                type="button"
+                id="btnCancelSampleCatEdit"
+                class="hidden px-3 py-2 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white font-mono text-xs rounded-xl transition flex-shrink-0 cursor-pointer"
               >
                 Batal
               </button>
             </div>
 
-            <!-- List Kategori Sample Saat Ini -->
-            <div class="border border-zinc-800 rounded-xl overflow-hidden bg-black/40">
-              <div class="max-h-36 overflow-y-auto custom-scrollbar p-2 flex flex-wrap gap-2" id="sampleCategoryListBadges">
-                <!-- Badges injected via JS -->
-              </div>
+            <div class="border border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden bg-white/60 dark:bg-black/40">
+              <div class="max-h-36 overflow-y-auto custom-scrollbar p-2 flex flex-wrap gap-2" id="sampleCategoryListBadges"></div>
             </div>
           </div>
         </div>
 
         <!-- SYNC -->
-        <div class="bg-zinc-900/60 border border-zinc-800 rounded-2xl p-5 space-y-4">
+        <div class="bg-zinc-100/80 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2">
               <i data-lucide="git-branch" class="w-4 h-4"></i>
               <span>GitHub Sync</span>
             </h3>
-            <span class="text-[10px] font-mono px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded-full">Data Sync</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 rounded-full">Data Sync</span>
           </div>
 
-          <p class="text-xs text-zinc-400 leading-relaxed">
-            Data produk yang di-upload akan disimpan ke file <code class="text-zinc-200">projects.json</code> di repository GitHub milikmu.
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Data produk yang di-upload akan disimpan ke file <code class="text-zinc-900 dark:text-zinc-200">projects.json</code> di repository GitHub milikmu menggunakan token login yang aktif.
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">GitHub Token</label>
-              <input type="password" id="ghToken" value="" placeholder="Masukkan Token ghp_..." class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">GitHub Token (Aktif)</label>
+              <input type="password" id="ghToken" value="" placeholder="Otomatis terisi saat login" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">Repository</label>
-              <input type="text" id="ghRepo" value="arisplrfifteen/product-arisplrfifteen" class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Repository</label>
+              <input type="text" id="ghRepo" value="arisplrfifteen/product-arisplrfifteen" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">Branch</label>
-              <input type="text" id="ghBranch" value="main" class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Branch</label>
+              <input type="text" id="ghBranch" value="main" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
             <div>
-              <label class="block text-zinc-400 font-mono mb-1">File Path</label>
-              <input type="text" id="ghPath" value="projects.json" class="w-full px-3 py-2 bg-black border border-zinc-800 rounded-xl font-mono text-white text-xs">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">File Path</label>
+              <input type="text" id="ghPath" value="projects.json" class="w-full px-3 py-2 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl font-mono text-zinc-900 dark:text-white text-xs">
             </div>
           </div>
 
           <div class="flex items-center justify-between pt-2">
-            <button 
-              id="btnSaveGhConfig" 
-              class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-mono font-bold rounded-xl transition flex items-center gap-2 cursor-pointer"
+            <button
+              id="btnSaveGhConfig"
+              type="button"
+              class="px-4 py-2 bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 text-zinc-900 dark:text-white text-xs font-mono font-bold rounded-xl transition flex items-center gap-2 cursor-pointer"
             >
               <i data-lucide="save" class="w-3.5 h-3.5"></i>
               <span>Simpan Config</span>
             </button>
-            <button 
-              id="btnPushToGithub" 
-              class="px-5 py-2 bg-white hover:bg-zinc-200 text-black text-xs font-mono font-bold rounded-xl transition flex items-center gap-2 cursor-pointer"
+            <button
+              id="btnPushToGithub"
+              type="button"
+              class="px-5 py-2 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-black text-xs font-mono font-bold rounded-xl transition flex items-center gap-2 cursor-pointer"
             >
               <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
               <span>Update ke GitHub</span>
@@ -361,23 +419,23 @@
         </div>
 
         <!-- BUTTON KATEGORI | ADMIN CONTROL -->
-        <div class="border border-zinc-800 rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center gap-2 border-b border-zinc-800 pb-3">
-            <button id="tabMainProduct" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-white text-black transition cursor-pointer">
+        <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            <button id="tabMainProduct" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 dark:bg-white text-white dark:text-black transition cursor-pointer">
               Produk Utama
             </button>
-            <button id="tabLimitedEdition" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition cursor-pointer">
+            <button id="tabLimitedEdition" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
               Tools
             </button>
-            <button id="tabPlugins" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-purple-400 border border-zinc-800 hover:text-white transition cursor-pointer">
+            <button id="tabPlugins" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-100 dark:bg-zinc-900 text-purple-600 dark:text-purple-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
               Plugins
             </button>
-            <button id="tabSamplePasaran" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-emerald-400 border border-zinc-800 hover:text-white transition cursor-pointer">
+            <button id="tabSamplePasaran" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-100 dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
               Sample Pasar-an
             </button>
           </div>
 
-          <h3 class="text-sm font-bold text-white flex items-center gap-2" id="formTitle">
+          <h3 class="text-sm font-bold text-zinc-900 dark:text-white flex items-center gap-2" id="formTitle">
             <i data-lucide="plus-circle" class="w-4 h-4"></i>
             <span>Tambah Produk Utama</span>
           </h3>
@@ -387,102 +445,99 @@
             <input type="hidden" id="inputProductType" value="MAIN">
 
             <div class="sm:col-span-2">
-              <label class="block text-zinc-400 font-mono mb-1">Judul Produk *</label>
-              <input type="text" id="inputTitle" required placeholder="Masukkan Judul" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Judul Produk *</label>
+              <input type="text" id="inputTitle" required placeholder="Masukkan Judul" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
             </div>
 
             <div id="categoryWrapper">
-              <label class="block text-zinc-400 font-mono mb-1">Kategori Produk *</label>
-              <select id="inputCategory" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Kategori Produk *</label>
+              <select id="inputCategory" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
                 <option value="FL STUDIO">FLP</option>
                 <option value="FL MOBILE">FLM</option>
               </select>
             </div>
 
-            <!-- KATEGORI KHUSUS SAMPLES -->
             <div id="sampleCategoryWrapper" class="hidden">
-              <label class="block text-zinc-400 font-mono mb-1">Kategori Sample *</label>
-              <select id="inputSampleCategory" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
-                <!-- Options injected via JS -->
-              </select>
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Kategori Sample *</label>
+              <select id="inputSampleCategory" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white"></select>
             </div>
 
             <div id="sizeWrapper">
-              <label class="block text-zinc-400 font-mono mb-1">Ukuran File *</label>
-              <input type="text" id="inputSize" value=" MB" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Ukuran File *</label>
+              <input type="text" id="inputSize" value=" MB" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
             </div>
 
             <div class="sm:col-span-2 hidden" id="audioWrapper">
-              <label class="block text-zinc-400 font-mono mb-1">URL Audio Preview (Opsional)</label>
-              <input type="url" id="inputAudioUrl" placeholder="https://domain.com/sample.mp3" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">URL Audio Preview (Opsional)</label>
+              <input type="url" id="inputAudioUrl" placeholder="https://domain.com/sample.mp3" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
             </div>
-    
+
             <div class="sm:col-span-2" id="urlWrapper">
-              <label class="block text-zinc-400 font-mono mb-1">Link Download *</label>
-              <input type="url" id="inputUrl" required placeholder="Masukkan Link Download" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">Link Download *</label>
+              <input type="url" id="inputUrl" required placeholder="Masukkan Link Download" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
             </div>
 
             <div class="sm:col-span-2" id="coverWrapper">
-              <label class="block text-zinc-400 font-mono mb-1">URL Gambar Sampul (Link Direct Image) *</label>
-              <input type="url" id="inputCoverUrl" value="https://lh3.googleusercontent.com/d/" class="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-xl text-white">
+              <label class="block text-zinc-600 dark:text-zinc-400 font-mono mb-1">URL Gambar Sampul (Link Direct Image) *</label>
+              <input type="url" id="inputCoverUrl" value="https://lh3.googleusercontent.com/d/" class="w-full px-3 py-2 bg-zinc-100 dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white">
             </div>
 
             <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
-              <button type="button" id="btnCancelEdit" class="hidden px-4 py-2 bg-zinc-800 text-zinc-300 text-xs font-mono rounded-xl hover:bg-zinc-700 cursor-pointer">
+              <button type="button" id="btnCancelEdit" class="hidden px-4 py-2 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-mono rounded-xl hover:bg-zinc-300 dark:hover:bg-zinc-700 cursor-pointer">
                 Batal Edit
               </button>
-              <button type="submit" class="px-6 py-2.5 bg-white text-black text-xs font-bold font-mono rounded-xl hover:bg-zinc-200 transition cursor-pointer">
+              <button type="submit" class="px-6 py-2.5 bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-bold font-mono rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-200 transition cursor-pointer">
                 Upload Produk
               </button>
             </div>
           </form>
         </div>
 
-        <!-- LIST TER-UPLOAD-->
-        <div class="border border-zinc-800 rounded-2xl overflow-hidden bg-zinc-950/60 shadow-inner">
-          <div class="px-5 py-4 bg-zinc-900/90 border-b border-zinc-800 space-y-3">
+        <!-- LIST TER-UPLOAD -->
+        <div class="border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden bg-zinc-50/70 dark:bg-zinc-950/60 shadow-inner">
+          <div class="px-5 py-4 bg-zinc-100/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-              <h3 class="text-xs font-mono font-bold text-zinc-200 flex items-center gap-2">
-                <i data-lucide="list" class="w-4 h-4 text-zinc-400"></i>
+              <h3 class="text-xs font-mono font-bold text-zinc-800 dark:text-zinc-200 flex items-center gap-2">
+                <i data-lucide="list" class="w-4 h-4 text-zinc-500 dark:text-zinc-400"></i>
                 <span>Daftar Produk (<span id="adminTableCount">0</span>)</span>
               </h3>
 
               <div class="relative w-full sm:w-64">
-                <input 
-                  type="text" 
-                  id="adminSearchInput" 
-                  placeholder="Search" 
-                  class="w-full pl-8 pr-3 py-1.5 bg-black border border-zinc-800 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-zinc-500"
+                <input
+                  type="text"
+                  id="adminSearchInput"
+                  placeholder="Search"
+                  class="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-black border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-zinc-600 dark:focus:border-zinc-500"
                 >
                 <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5"></i>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-1.5 pt-1" id="adminCategoryFilter">
-              <button data-cat="ALL" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white text-black transition cursor-pointer">
+              <button type="button" data-cat="ALL" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 dark:bg-white text-white dark:text-black transition cursor-pointer">
                 Semua
               </button>
-              <button data-cat="FLP" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition cursor-pointer">
+              <button type="button" data-cat="FLP" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
                 FLP
               </button>
-              <button data-cat="FLM" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition cursor-pointer">
+              <button type="button" data-cat="FLM" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer">
                 FLM
               </button>
-              <button data-cat="TOOLS" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition cursor-pointer">
+              <button type="button" data-cat="TOOLS" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition cursor-pointer">
                 Tools
               </button>
-              <button data-cat="PLUGINS" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 text-purple-400 border border-purple-500/30 hover:bg-purple-500/10 transition cursor-pointer">
+              <button type="button" data-cat="PLUGINS" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white dark:bg-zinc-900 text-purple-600 dark:text-purple-400 border border-purple-500/30 hover:bg-purple-500/10 transition cursor-pointer">
                 Plugins
               </button>
-              <button data-cat="SAMPLE" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-zinc-900 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition cursor-pointer">
+              <button type="button" data-cat="SAMPLE" class="admin-filter-btn px-3 py-1 rounded-lg text-[11px] font-mono font-bold bg-white dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/10 transition cursor-pointer">
                 Sample Pasar-an
               </button>
             </div>
           </div>
-          
+
           <div class="max-h-60 overflow-y-auto overflow-x-auto custom-scrollbar">
-            <table class="w-full text-left text-xs text-zinc-300 font-mono min-w-[500px]">
-              <thead class="bg-zinc-900/90 text-zinc-400 border-b border-zinc-800 sticky top-0 z-10">
+            <table class="w-full text-left text-xs text-zinc-700 dark:text-zinc-300 font-mono min-w-[500px]">
+              <thead class="bg-zinc-100/90 dark:bg-zinc-900/90 text-zinc-600 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800 sticky top-0 z-10">
                 <tr>
                   <th class="p-3 pl-4">Sampul</th>
                   <th class="p-3">Judul</th>
@@ -490,9 +545,7 @@
                   <th class="p-3 text-right pr-4">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="adminTableBody" class="divide-y divide-zinc-800/60">
-                <!-- Rows injected via JS -->
-              </tbody>
+              <tbody id="adminTableBody" class="divide-y divide-zinc-200/80 dark:divide-zinc-800/60"></tbody>
             </table>
           </div>
         </div>
@@ -504,97 +557,35 @@
 
   <!-- TAMPILAN BERANDA -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 animate-page-entrance">
-    
-    <!-- BAGIAN TOOLS -->
-    <section id="limitedSection" class="mb-14">
-      <div class="flex items-center justify-between mb-4 border-b border-zinc-800/80 pb-3">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-1 bg-amber-500/10 text-amber-400 border border-amber-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">Tools</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Platfrom Aplikasi</h2>
-        </div>
-        <span class="text-xs font-mono text-zinc-500" id="limitedCountDisplay">0 platfrom</span>
-      </div>
 
-      <div id="limitedGrid" class="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory custom-scrollbar"></div>
-      <div id="limitedEmptyState" class="hidden text-center py-8 bg-zinc-950/40 border border-zinc-900 rounded-2xl">
-        <p class="text-xs font-mono text-zinc-600">Tidak Ada.</p>
-      </div>
-    </section>
-
-    <!-- BAGIAN PLUGINS -->
-    <section id="pluginsSection" class="mb-14">
-      <div class="flex items-center justify-between mb-4 border-b border-zinc-800/80 pb-3">
-        <div class="flex items-center gap-2.5">
-          <span class="px-2.5 py-1 bg-purple-500/10 text-purple-400 border border-purple-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">Plugins</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">VST</h2>
-        </div>
-        <span class="text-xs font-mono text-zinc-500" id="pluginsCountDisplay">0 VST</span>
-      </div>
-
-      <div id="pluginsGrid" class="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory custom-scrollbar"></div>
-      <div id="pluginsEmptyState" class="hidden text-center py-8 bg-zinc-950/40 border border-zinc-900 rounded-2xl">
-        <p class="text-xs font-mono text-zinc-600">Belum ada plugin tersedia.</p>
-      </div>
-    </section>
-
-    <!-- BAGIAN SAMPLE PASARAN -->
-    <section id="samplePasaranSection" class="mb-14">
-      <div class="flex flex-col gap-4 mb-4 border-b border-zinc-800/80 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">WAV</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white tracking-tight">Samples</h2>
-            <span class="text-xs font-mono text-zinc-500 ml-1" id="sampleCountDisplay">0 samples</span>
-          </div>
-
-          <!-- INPUT PENCARIAN SAMPLES -->
-          <div class="relative w-full sm:w-64">
-            <input 
-              type="text" 
-              id="sampleSearchInput" 
-              placeholder="Cari samples..." 
-              class="w-full pl-8 pr-3 py-1.5 bg-zinc-900/90 border border-zinc-800 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-emerald-500/50 transition-colors"
-            >
-            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5"></i>
-          </div>
-        </div>
-
-        <!-- FILTER KATEGORI SAMPLES -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 custom-scrollbar" id="sampleCategoryFilter">
-          <!-- Buttons rendered dynamically -->
-        </div>
-      </div>
-
-      <!-- CONTAINER SCROLLABLE SAMPLES -->
-      <div id="sampleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1.5 custom-scrollbar"></div>
-
-      <div id="sampleEmptyState" class="hidden text-center py-8 bg-zinc-950/40 border border-zinc-900 rounded-2xl">
-        <p class="text-xs font-mono text-zinc-600">Samples tidak ditemukan.</p>
-      </div>
-    </section>
-    
-    <!-- FREE DOWNLOADS -->
-    <section>
+    <!-- FREE DOWNLOADS (DIPINDAHKAN KE PALING ATAS) -->
+    <section class="mb-14">
       <div class="flex flex-col gap-4 mb-6" id="mainProductsHeader">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Free Downloads</h2>
-          
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 bg-zinc-900 dark:bg-white text-white dark:text-black text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">Featured</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Free Downloads</h2>
+          </div>
+
           <div class="flex flex-wrap items-center gap-2" id="categoryFilter">
-            <button 
-              data-category="ALL" 
-              class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-white text-black shadow-lg shadow-white/10 cursor-pointer"
+            <button
+              type="button"
+              data-category="ALL"
+              class="filter-btn active px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-zinc-900 dark:bg-white text-white dark:text-black shadow-lg cursor-pointer"
             >
               SEMUA (<span id="countAll">0</span>)
             </button>
-            <button 
-              data-category="FLP" 
-              class="filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer"
+            <button
+              type="button"
+              data-category="FLP"
+              class="filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-800 transition cursor-pointer"
             >
               FLP (<span id="countFLP">0</span>)
             </button>
-            <button 
-              data-category="FLM" 
-              class="filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer"
+            <button
+              type="button"
+              data-category="FLM"
+              class="filter-btn px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-800 transition cursor-pointer"
             >
               FLM (<span id="countFLM">0</span>)
             </button>
@@ -602,14 +593,14 @@
         </div>
 
         <div class="relative w-full">
-          <input 
-            type="text" 
-            id="searchInput" 
-            placeholder="Cari flm/flp..." 
-            class="w-full pl-9 pr-8 py-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-white text-xs font-mono focus:outline-none focus:border-white transition-colors"
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari flm/flp..."
+            class="w-full pl-9 pr-8 py-2.5 bg-white dark:bg-zinc-900 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-zinc-900 dark:focus:border-white transition-colors"
           >
           <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-3"></i>
-          <button id="clearSearch" class="hidden absolute right-3 top-3 text-zinc-500 hover:text-white">
+          <button id="clearSearch" type="button" class="hidden absolute right-3 top-3 text-zinc-500 hover:text-zinc-900 dark:hover:text-white">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -618,23 +609,87 @@
       <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 max-h-[650px] overflow-y-auto pr-2 custom-scrollbar"></div>
 
       <div id="emptyState" class="hidden text-center py-16 px-4">
-        <div class="w-16 h-16 mx-auto mb-4 text-zinc-600 flex items-center justify-center rounded-full bg-zinc-900 border border-zinc-800">
+        <div class="w-16 h-16 mx-auto mb-4 text-zinc-500 dark:text-zinc-600 flex items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
           <i data-lucide="search-x" class="w-8 h-8"></i>
         </div>
-        <h3 class="text-base font-bold text-white mb-1">Produk Tidak Ditemukan</h3>
+        <h3 class="text-base font-bold text-zinc-900 dark:text-white mb-1">Produk Tidak Ditemukan</h3>
         <p class="text-xs text-zinc-500 max-w-sm mx-auto">arisplrfifteen Official Store</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN TOOLS -->
+    <section id="limitedSection" class="mb-14">
+      <div class="flex items-center justify-between mb-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">Tools</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">Platfrom Aplikasi</h2>
+        </div>
+        <span class="text-xs font-mono text-zinc-500" id="limitedCountDisplay">0 platfrom</span>
+      </div>
+
+      <div id="limitedGrid" class="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory custom-scrollbar"></div>
+      <div id="limitedEmptyState" class="hidden text-center py-8 bg-zinc-100/60 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 rounded-2xl">
+        <p class="text-xs font-mono text-zinc-500 dark:text-zinc-600">Tidak Ada.</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN PLUGINS -->
+    <section id="pluginsSection" class="mb-14">
+      <div class="flex items-center justify-between mb-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">Plugins</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">VST</h2>
+        </div>
+        <span class="text-xs font-mono text-zinc-500" id="pluginsCountDisplay">0 VST</span>
+      </div>
+
+      <div id="pluginsGrid" class="flex gap-4 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory custom-scrollbar"></div>
+      <div id="pluginsEmptyState" class="hidden text-center py-8 bg-zinc-100/60 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 rounded-2xl">
+        <p class="text-xs font-mono text-zinc-500 dark:text-zinc-600">Belum ada plugin tersedia.</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN SAMPLE PASARAN -->
+    <section id="samplePasaranSection" class="mb-14">
+      <div class="flex flex-col gap-4 mb-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-mono font-extrabold rounded-full tracking-wider uppercase">WAV</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-zinc-900 dark:text-white tracking-tight">Samples</h2>
+            <span class="text-xs font-mono text-zinc-500 ml-1" id="sampleCountDisplay">0 samples</span>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <input
+              type="text"
+              id="sampleSearchInput"
+              placeholder="Cari samples..."
+              class="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-zinc-900/90 border border-zinc-300 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-white text-xs font-mono focus:outline-none focus:border-emerald-500/50 transition-colors"
+            >
+            <i data-lucide="search" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2.5"></i>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 custom-scrollbar" id="sampleCategoryFilter"></div>
+      </div>
+
+      <div id="sampleGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-h-[360px] overflow-y-auto pr-1.5 custom-scrollbar"></div>
+
+      <div id="sampleEmptyState" class="hidden text-center py-8 bg-zinc-100/60 dark:bg-zinc-950/40 border border-zinc-200 dark:border-zinc-900 rounded-2xl">
+        <p class="text-xs font-mono text-zinc-500 dark:text-zinc-600">Samples tidak ditemukan.</p>
       </div>
     </section>
   </main>
 
   <!-- POP UP | PRODUK UTAMA -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-    <div class="bg-zinc-950 border border-zinc-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-2xl relative animate-in fade-in zoom-in duration-700">
-      
-      <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
-        <button 
-          id="btnModalClose" 
-          class="px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-xs font-mono text-zinc-300 hover:text-white rounded-xl transition flex items-center gap-2 cursor-pointer"
+  <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/70 dark:bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div class="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-5 shadow-2xl relative">
+
+      <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-3">
+        <button
+          id="btnModalClose"
+          type="button"
+          class="px-3 py-1.5 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white rounded-xl transition flex items-center gap-2 cursor-pointer"
         >
           <i data-lucide="arrow-left" class="w-4 h-4"></i>
           <span>BERANDA</span>
@@ -643,54 +698,56 @@
       </div>
 
       <div class="space-y-4">
-        <div id="modalImgWrapper" class="relative w-full rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 aspect-square">
+        <div id="modalImgWrapper" class="relative w-full rounded-2xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 aspect-square">
           <img id="modalImg" src="" class="w-full h-full object-cover">
           <div class="absolute top-3 left-3">
             <span id="modalCategory" class="px-3 py-1 bg-black/80 backdrop-blur-md text-xs font-mono font-bold tracking-wider text-white rounded-full border border-white/20"></span>
           </div>
           <div class="absolute bottom-3 right-3" id="modalSizeWrapper">
-            <span id="modalSize" class="px-3 py-1 bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-zinc-300 rounded-full border border-zinc-800"></span>
+            <span id="modalSize" class="px-3 py-1 bg-black/80 backdrop-blur-md text-xs font-mono font-bold text-zinc-200 rounded-full border border-zinc-700"></span>
           </div>
         </div>
 
         <div>
-          <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-white leading-snug mb-1"></h2>
-          <p class="text-xs text-zinc-400 font-mono flex items-center gap-1.5">
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-zinc-900 dark:text-white leading-snug mb-1"></h2>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 font-mono flex items-center gap-1.5">
             <span id="modalCategoryLabel"></span>
-            <span class="text-zinc-600">•</span>
+            <span class="text-zinc-400 dark:text-zinc-600">•</span>
             <span id="modalType" class="text-zinc-500"></span>
           </p>
         </div>
 
-        <div id="modalAudioSection" class="hidden space-y-2 bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
-          <p class="text-[11px] font-mono text-zinc-400">Preview Audio:</p>
+        <div id="modalAudioSection" class="hidden space-y-2 bg-zinc-100 dark:bg-zinc-900/60 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800">
+          <p class="text-[11px] font-mono text-zinc-600 dark:text-zinc-400">Preview Audio:</p>
           <audio id="modalAudioPlayer" controls class="w-full h-9"></audio>
         </div>
 
         <div class="flex items-center gap-2 pt-2">
-          <button 
-            id="btnModalAddToCart" 
-            class="flex-1 py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
+          <button
+            id="btnModalAddToCart"
+            type="button"
+            class="flex-1 py-3 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-300 dark:border-zinc-800 text-zinc-900 dark:text-white font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <i data-lucide="shopping-cart" class="w-4 h-4"></i>
             <span>+ Keranjang</span>
           </button>
-          <a 
-            id="modalDownloadLink" 
-            href="#" 
-            target="_blank" 
+          <a
+            id="modalDownloadLink"
+            href="#"
+            target="_blank"
             rel="noopener noreferrer"
-            class="flex-1 py-3 bg-white hover:bg-zinc-200 text-black font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-white/5 cursor-pointer"
+            class="flex-1 py-3 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-black font-mono font-bold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-lg cursor-pointer"
           >
             <i data-lucide="download" class="w-4 h-4"></i>
             <span>Download</span>
           </a>
         </div>
 
-        <div class="pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-          <button 
-            id="btnShareLink" 
-            class="text-xs font-mono text-zinc-400 hover:text-white flex items-center gap-1.5 transition cursor-pointer"
+        <div class="pt-2 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between">
+          <button
+            id="btnShareLink"
+            type="button"
+            class="text-xs font-mono text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white flex items-center gap-1.5 transition cursor-pointer"
           >
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
             <span id="shareBtnText">Bagikan Link</span>
@@ -702,17 +759,17 @@
   </div>
 
   <!-- POP UP | KERANJANG -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex justify-end transition-opacity">
-    <div class="w-full max-w-md bg-zinc-950 border-l border-zinc-800 h-full flex flex-col justify-between p-6 shadow-2xl relative">
-      
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden bg-black/70 dark:bg-black/80 backdrop-blur-md flex justify-end transition-opacity">
+    <div class="w-full max-w-md bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 h-full flex flex-col justify-between p-6 shadow-2xl relative">
+
       <div>
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-6">
+        <div class="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4 mb-6">
           <div class="flex items-center gap-2">
-            <i data-lucide="shopping-cart" class="w-5 h-5 text-white"></i>
-            <h2 class="text-base font-extrabold text-white">Keranjang</h2>
-            <span id="cartItemCount" class="text-xs font-mono bg-zinc-800 text-zinc-300 px-2.5 py-0.5 rounded-full">0 Produk</span>
+            <i data-lucide="shopping-cart" class="w-5 h-5 text-zinc-900 dark:text-white"></i>
+            <h2 class="text-base font-extrabold text-zinc-900 dark:text-white">Keranjang</h2>
+            <span id="cartItemCount" class="text-xs font-mono bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 px-2.5 py-0.5 rounded-full">0 Produk</span>
           </div>
-          <button id="btnCloseCart" class="p-1.5 bg-zinc-900 text-zinc-400 hover:text-white rounded-xl border border-zinc-800 cursor-pointer">
+          <button id="btnCloseCart" type="button" class="p-1.5 bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white rounded-xl border border-zinc-200 dark:border-zinc-800 cursor-pointer">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -720,26 +777,27 @@
         <div id="cartItemsList" class="space-y-3 max-h-[calc(100vh-250px)] overflow-y-auto pr-1"></div>
 
         <div id="cartEmptyState" class="text-center py-12 space-y-3">
-          <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto text-zinc-700"></i>
+          <i data-lucide="shopping-cart" class="w-12 h-12 mx-auto text-zinc-400 dark:text-zinc-700"></i>
           <p class="text-xs text-zinc-500 font-mono">Belum ada produk yang ditambahkan ke keranjang.</p>
         </div>
       </div>
 
-      <div class="border-t border-zinc-800 pt-4 space-y-3">
+      <div class="border-t border-zinc-200 dark:border-zinc-800 pt-4 space-y-3">
         <div class="space-y-1 text-xs font-mono">
-          <div class="flex justify-between items-center text-zinc-400">
+          <div class="flex justify-between items-center text-zinc-500 dark:text-zinc-400">
             <span>Total Produk:</span>
-            <span id="cartTotalSummary" class="text-white font-bold">0 Produk</span>
+            <span id="cartTotalSummary" class="text-zinc-900 dark:text-white font-bold">0 Produk</span>
           </div>
-          <div class="flex justify-between items-center text-zinc-400" id="cartTotalSizeRow">
+          <div class="flex justify-between items-center text-zinc-500 dark:text-zinc-400" id="cartTotalSizeRow">
             <span>Total Ukuran File:</span>
-            <span id="cartTotalSize" class="text-white font-bold">0 MB</span>
+            <span id="cartTotalSize" class="text-zinc-900 dark:text-white font-bold">0 MB</span>
           </div>
         </div>
 
-        <button 
-          id="btnClearCart" 
-          class="w-full py-2 bg-transparent hover:bg-zinc-900 text-zinc-500 hover:text-red-400 font-mono text-[11px] rounded-xl transition cursor-pointer"
+        <button
+          id="btnClearCart"
+          type="button"
+          class="w-full py-2 bg-transparent hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-500 hover:text-red-500 dark:hover:text-red-400 font-mono text-[11px] rounded-xl transition cursor-pointer"
         >
           Kosongkan Keranjang
         </button>
@@ -749,21 +807,21 @@
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-white text-black px-5 py-2.5 rounded-full shadow-2xl font-mono text-xs font-bold flex items-center gap-2">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-black"></i>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-zinc-900 dark:bg-white text-white dark:text-black px-5 py-2.5 rounded-full shadow-2xl font-mono text-xs font-bold flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
     <span id="toastMsg">Link produk berhasil disalin!</span>
   </div>
 
   <!-- FOOTER -->
-  <footer class="border-t border-zinc-900 bg-zinc-950/80 pt-12 pb-8 mt-16 text-xs text-zinc-400 font-sans">
+  <footer class="border-t border-zinc-200 dark:border-zinc-900 bg-white/85 dark:bg-zinc-950/80 pt-12 pb-8 mt-16 text-xs text-zinc-600 dark:text-zinc-400 font-sans transition-colors duration-300">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
         <div class="space-y-3">
           <div class="flex items-center gap-2">
             <img src="icon2.png" alt="Logo" class="h-8 w-auto object-contain" onerror="this.src='https://placehold.co/120x40/111/fff?text=FLIX'">
-            <span class="font-extrabold text-white text-base tracking-tight">arisplrfifteen</span>
+            <span class="font-extrabold text-zinc-900 dark:text-white text-base tracking-tight">arisplrfifteen</span>
           </div>
-          <p class="text-xs text-zinc-400 leading-relaxed">
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             The best Free Downloads Project FL Studio on the internet.
           </p>
           <p class="text-[10px] text-zinc-500 font-sans">
@@ -772,44 +830,44 @@
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider">Shop</h4>
-          <ul class="space-y-2 text-zinc-400">
-            <li><a href="https://sociabuzz.com/arisplrfifteen/shop" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">arisplrfifteen | SociaBuzz SHOP</a></li>
-            <li><a href="https://sociabuzz.com/arisplrfifteen" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Donasi</a></li>
+          <h4 class="font-bold text-zinc-900 dark:text-white text-xs uppercase tracking-wider">Shop</h4>
+          <ul class="space-y-2 text-zinc-600 dark:text-zinc-400">
+            <li><a href="https://sociabuzz.com/arisplrfifteen/shop" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">arisplrfifteen | SociaBuzz SHOP</a></li>
+            <li><a href="https://sociabuzz.com/arisplrfifteen" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">Donasi</a></li>
           </ul>
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider">Freebies</h4>
-          <ul class="space-y-2 text-zinc-400">
-            <li><a href="#mainProductsHeader" class="hover:text-white transition">FL Studio Project (FLP)</a></li>
-            <li><a href="#mainProductsHeader" class="hover:text-white transition">FL Mobile Project (FLM)</a></li>
-            <li><a href="#samplePasaranSection" class="hover:text-white transition">Samples WAV</a></li>
-            <li><a href="#pluginsSection" class="hover:text-white transition">Plugins (VST)</a></li>
+          <h4 class="font-bold text-zinc-900 dark:text-white text-xs uppercase tracking-wider">Freebies</h4>
+          <ul class="space-y-2 text-zinc-600 dark:text-zinc-400">
+            <li><a href="#mainProductsHeader" class="hover:text-zinc-950 dark:hover:text-white transition">FL Studio Project (FLP)</a></li>
+            <li><a href="#mainProductsHeader" class="hover:text-zinc-950 dark:hover:text-white transition">FL Mobile Project (FLM)</a></li>
+            <li><a href="#samplePasaranSection" class="hover:text-zinc-950 dark:hover:text-white transition">Samples WAV</a></li>
+            <li><a href="#pluginsSection" class="hover:text-zinc-950 dark:hover:text-white transition">Plugins (VST)</a></li>
           </ul>
         </div>
 
         <div class="space-y-3">
-          <h4 class="font-bold text-white text-xs uppercase tracking-wider">Social Media</h4>
-          <ul class="space-y-2 text-zinc-400">
-            <li><a href="https://www.tiktok.com/@arisplrfifteen" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">TikTok</a></li>
-            <li><a href="https://www.instagram.com/aarisplrhmn/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a></li>
-            <li><a href="https://www.youtube.com/@arififteenprod" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">YouTube</a></li>
-            <li><a href="https://soundcloud.com/arisaepulr15" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">SoundCloud</a></li>
+          <h4 class="font-bold text-zinc-900 dark:text-white text-xs uppercase tracking-wider">Social Media</h4>
+          <ul class="space-y-2 text-zinc-600 dark:text-zinc-400">
+            <li><a href="https://www.tiktok.com/@arisplrfifteen" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">TikTok</a></li>
+            <li><a href="https://www.instagram.com/aarisplrhmn/" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@arififteenprod" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">YouTube</a></li>
+            <li><a href="https://soundcloud.com/arisaepulr15" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-950 dark:hover:text-white transition">SoundCloud</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="border-t border-zinc-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 text-[11px]">
+      <div class="border-t border-zinc-200 dark:border-zinc-900 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-zinc-500 text-[11px]">
         <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
-          <a href="#" class="hover:text-zinc-300 transition">Privacy Policy</a>
+          <a href="#" class="hover:text-zinc-800 dark:hover:text-zinc-300 transition">Privacy Policy</a>
           <span>|</span>
-          <a href="#" class="hover:text-zinc-300 transition">Terms & Conditions</a>
+          <a href="#" class="hover:text-zinc-800 dark:hover:text-zinc-300 transition">Terms &amp; Conditions</a>
           <span>|</span>
-          <a href="#" class="hover:text-zinc-300 transition">Support</a>
+          <a href="#" class="hover:text-zinc-800 dark:hover:text-zinc-300 transition">Support</a>
         </div>
 
-        <div class="flex items-center gap-3 text-zinc-400">
+        <div class="flex items-center gap-3 text-zinc-500 dark:text-zinc-400">
           <span class="mr-1 text-zinc-500 hidden sm:inline">Follow Me:</span>
           <a href="https://www.tiktok.com/@arisplrfifteen" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition p-1" title="TikTok">
             <img src="tiktok.png" alt="TikTok" class="w-4 h-4 object-contain" onerror="this.src='https://placehold.co/16x16/111/fff?text=TT'">
@@ -875,7 +933,6 @@
 
   <!-- JAVASCRIPT UTAMA -->
   <script>
-    // DECLARE ALL FALLBACK SVGS AT THE VERY TOP TO PREVENT REFERENCE ERRORS
     const defaultWaveAudioSvg = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
         <rect width="400" height="400" fill="#09090b"/>
@@ -921,12 +978,12 @@
     let searchQuery = "";
     let sampleSearchQuery = "";
     let isAdminUnlocked = false;
+    let activeGhUser = "";
     let activeModalProject = null;
     let activeAdminTab = "MAIN";
     let adminSearchQuery = "";
     let adminCurrentCat = "ALL";
 
-    // Dynamic Sample Categories state
     let sampleCategories = ["Vocal Drop", "Lead", "Melody", "Kick", "Clap", "Bass", "Chop", "FX", "Other"];
 
     let promoConfig = {
@@ -945,14 +1002,41 @@
     let tabMainProduct, tabLimitedEdition, tabPlugins, tabSamplePasaran, categoryWrapper, sampleCategoryWrapper, sizeWrapper, audioWrapper, coverWrapper, inputProductType, inputAudioUrl, inputSampleCategory;
     let btnOpenCart, btnCloseCart, cartDrawer, cartBadge, cartItemsList, cartEmptyState, cartItemCount, cartTotalSummary, cartTotalSize, btnClearCart, btnModalAddToCart;
     let productModal, btnModalClose, modalImg, modalCategory, modalSize, modalTitle, modalCategoryLabel, modalType, modalDownloadLink, btnShareLink, shareBtnText, toast, toastMsg, modalAudioSection, modalAudioPlayer;
-    let btnToggleAdmin, adminSection, btnCloseAdmin, adminAuthBox, adminPassInput, btnUnlockAdmin, adminAuthMsg, adminContent;
+    let btnToggleAdmin, btnLogoutAdmin, adminSection, btnCloseAdmin, adminAuthBox, adminTokenInput, adminRepoInput, btnUnlockAdmin, adminAuthMsg, adminContent, adminGhUserDisplay, adminGhPermDisplay;
     let projectForm, formTitle, editProjectId, inputTitle, inputCategory, inputSize, inputUrl, inputCoverUrl, btnCancelEdit, adminTableBody, adminTableCount;
     let ghToken, ghRepo, ghBranch, ghPath, btnSaveGhConfig, btnPushToGithub, ghSyncStatus;
+    let btnToggleTheme, themeIcon, themeLabel;
 
     let promoModal, btnClosePromo, promoImgWrapper, promoImg, promoTitle, promoDesc, promoActionWrapper, promoActionBtn, promoBtnText;
     let promoForm, promoStatusToggle, inputPromoTitle, inputPromoDesc, inputPromoImg, inputPromoBtnText, inputPromoBtnUrl, btnPreviewPromo, promoSaveStatus;
 
     let sampleCategoryManagerBox, inputNewSampleCategory, btnSaveSampleCategory, btnCancelSampleCatEdit, editSampleCatOriginal, sampleCategoryListBadges;
+
+    // ===================== THEME (MODE GELAP / TERANG) =====================
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      if (theme === "light") {
+        root.classList.remove("dark");
+        localStorage.setItem("arisplrfifteen_theme", "light");
+        if (themeIcon) themeIcon.setAttribute("data-lucide", "moon");
+        if (themeLabel) themeLabel.textContent = "Gelap";
+      } else {
+        root.classList.add("dark");
+        localStorage.setItem("arisplrfifteen_theme", "dark");
+        if (themeIcon) themeIcon.setAttribute("data-lucide", "sun");
+        if (themeLabel) themeLabel.textContent = "Terang";
+      }
+      refreshIcons();
+    }
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem("arisplrfifteen_theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        applyTheme(savedTheme);
+      } else {
+        applyTheme("dark");
+      }
+    }
 
     function trackAndOpenModal(idOrObject) {
       const id = (typeof idOrObject === 'object' && idOrObject !== null) ? idOrObject.id : idOrObject;
@@ -1083,6 +1167,10 @@
     }
 
     function initDomElements() {
+      btnToggleTheme = document.getElementById("btnToggleTheme");
+      themeIcon = document.getElementById("themeIcon");
+      themeLabel = document.getElementById("themeLabel");
+
       productGrid = document.getElementById("productGrid");
       emptyState = document.getElementById("emptyState");
       searchInput = document.getElementById("searchInput");
@@ -1106,7 +1194,7 @@
       tabLimitedEdition = document.getElementById("tabLimitedEdition");
       tabPlugins = document.getElementById("tabPlugins");
       tabSamplePasaran = document.getElementById("tabSamplePasaran");
-      
+
       categoryWrapper = document.getElementById("categoryWrapper");
       sampleCategoryWrapper = document.getElementById("sampleCategoryWrapper");
       sizeWrapper = document.getElementById("sizeWrapper");
@@ -1146,13 +1234,17 @@
       modalAudioPlayer = document.getElementById("modalAudioPlayer");
 
       btnToggleAdmin = document.getElementById("btnToggleAdmin");
+      btnLogoutAdmin = document.getElementById("btnLogoutAdmin");
       adminSection = document.getElementById("adminSection");
       btnCloseAdmin = document.getElementById("btnCloseAdmin");
       adminAuthBox = document.getElementById("adminAuthBox");
-      adminPassInput = document.getElementById("adminPassInput");
+      adminTokenInput = document.getElementById("adminTokenInput");
+      adminRepoInput = document.getElementById("adminRepoInput");
       btnUnlockAdmin = document.getElementById("btnUnlockAdmin");
       adminAuthMsg = document.getElementById("adminAuthMsg");
       adminContent = document.getElementById("adminContent");
+      adminGhUserDisplay = document.getElementById("adminGhUserDisplay");
+      adminGhPermDisplay = document.getElementById("adminGhPermDisplay");
 
       projectForm = document.getElementById("projectForm");
       formTitle = document.getElementById("formTitle");
@@ -1202,7 +1294,108 @@
       sampleCategoryListBadges = document.getElementById("sampleCategoryListBadges");
     }
 
+    // ===================== GITHUB TOKEN ADMIN AUTH =====================
+    async function verifyAndLoginWithGithubToken(token, repoStr) {
+      const cleanToken = (token || "").trim();
+      const cleanRepo = (repoStr || (ghRepo ? ghRepo.value : defaultGhConfig.repo)).trim();
+
+      if (!cleanToken) {
+        if (adminAuthMsg) {
+          adminAuthMsg.textContent = "Masukkan GitHub Token terlebih dahulu!";
+          adminAuthMsg.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (btnUnlockAdmin) {
+        btnUnlockAdmin.disabled = true;
+        btnUnlockAdmin.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>MEMVERIFIKASI...</span>`;
+        refreshIcons();
+      }
+      if (adminAuthMsg) adminAuthMsg.classList.add("hidden");
+
+      try {
+        const headers = {
+          "Authorization": `Bearer ${cleanToken}`,
+          "Accept": "application/vnd.github.v3+json"
+        };
+
+        const userRes = await fetch("https://api.github.com/user", { headers });
+        if (!userRes.ok) {
+          throw new Error("Token GitHub tidak valid atau sudah kedaluwarsa.");
+        }
+        const userData = await userRes.json();
+
+        const repoRes = await fetch(`https://api.github.com/repos/${cleanRepo}`, { headers });
+        if (!repoRes.ok) {
+          throw new Error(`Repository "${cleanRepo}" tidak ditemukan atau tidak dapat diakses oleh token.`);
+        }
+        const repoData = await repoRes.json();
+        const perms = repoData.permissions || {};
+        const hasWriteAccess = Boolean(perms.push || perms.admin || perms.maintain);
+
+        if (!hasWriteAccess) {
+          throw new Error("Token valid, tetapi tidak memiliki izin tulis (push) ke repository ini.");
+        }
+
+        isAdminUnlocked = true;
+        activeGhUser = userData.login || "GitHub User";
+
+        if (ghToken) ghToken.value = cleanToken;
+        if (ghRepo) ghRepo.value = cleanRepo;
+
+        const savedCfg = JSON.parse(localStorage.getItem("gh_config") || "{}");
+        localStorage.setItem("gh_config", JSON.stringify({
+          ...defaultGhConfig,
+          ...savedCfg,
+          token: cleanToken,
+          repo: cleanRepo
+        }));
+        sessionStorage.setItem("arisplrfifteen_gh_admin_token", cleanToken);
+        sessionStorage.setItem("arisplrfifteen_gh_admin_user", activeGhUser);
+
+        if (adminGhUserDisplay) adminGhUserDisplay.textContent = `@${activeGhUser}`;
+        if (adminGhPermDisplay) adminGhPermDisplay.textContent = perms.admin ? "Admin Access" : "Push Access";
+        if (adminAuthBox) adminAuthBox.classList.add("hidden");
+        if (adminContent) adminContent.classList.remove("hidden");
+        if (btnLogoutAdmin) btnLogoutAdmin.classList.remove("hidden");
+
+        renderAdminTable();
+        showToast(`Login Admin berhasil sebagai @${activeGhUser}`);
+      } catch (err) {
+        if (adminAuthMsg) {
+          adminAuthMsg.textContent = err.message || "Gagal verifikasi GitHub Token.";
+          adminAuthMsg.classList.remove("hidden");
+        }
+      } finally {
+        if (btnUnlockAdmin) {
+          btnUnlockAdmin.disabled = false;
+          btnUnlockAdmin.innerHTML = `<i data-lucide="key-round" class="w-4 h-4"></i><span>VERIFIKASI &amp; MASUK</span>`;
+          refreshIcons();
+        }
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      activeGhUser = "";
+      sessionStorage.removeItem("arisplrfifteen_gh_admin_token");
+      sessionStorage.removeItem("arisplrfifteen_gh_admin_user");
+      if (adminTokenInput) adminTokenInput.value = "";
+      if (adminContent) adminContent.classList.add("hidden");
+      if (adminAuthBox) adminAuthBox.classList.remove("hidden");
+      if (btnLogoutAdmin) btnLogoutAdmin.classList.add("hidden");
+      showToast("Berhasil keluar dari sesi Admin.");
+    }
+
     function setupEventListeners() {
+      if (btnToggleTheme) {
+        btnToggleTheme.addEventListener("click", () => {
+          const isDark = document.documentElement.classList.contains("dark");
+          applyTheme(isDark ? "light" : "dark");
+        });
+      }
+
       if (btnClosePromo) btnClosePromo.addEventListener("click", closePromoModal);
 
       if (btnPreviewPromo) {
@@ -1234,14 +1427,14 @@
             if (error) {
               if (promoSaveStatus) {
                 promoSaveStatus.textContent = "Gagal menyimpan ke server!";
-                promoSaveStatus.className = "text-xs font-mono mt-1 text-red-400";
+                promoSaveStatus.className = "text-xs font-mono mt-1 text-red-500 dark:text-red-400";
                 promoSaveStatus.classList.remove("hidden");
               }
             } else {
               showToast("Popup berhasil disimpan & disinkronkan ke semua perangkat!");
               if (promoSaveStatus) {
                 promoSaveStatus.textContent = "Berhasil disimpan ke server!";
-                promoSaveStatus.className = "text-xs font-mono mt-1 text-green-400";
+                promoSaveStatus.className = "text-xs font-mono mt-1 text-emerald-600 dark:text-green-400";
                 promoSaveStatus.classList.remove("hidden");
                 setTimeout(() => promoSaveStatus.classList.add("hidden"), 3000);
               }
@@ -1323,7 +1516,7 @@
           renderProducts();
         });
       }
-    
+
       if (tabMainProduct && tabLimitedEdition && tabPlugins && tabSamplePasaran) {
         tabMainProduct.addEventListener("click", () => {
           activeAdminTab = "MAIN";
@@ -1387,11 +1580,11 @@
       categoryButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           categoryButtons.forEach((b) => {
-            b.classList.remove("bg-white", "text-black", "shadow-lg", "shadow-white/10");
-            b.classList.add("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
+            b.classList.remove("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black", "shadow-lg");
+            b.classList.add("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
           });
-          btn.classList.remove("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
-          btn.classList.add("bg-white", "text-black", "shadow-lg", "shadow-white/10");
+          btn.classList.remove("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
+          btn.classList.add("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black", "shadow-lg");
 
           currentCategory = btn.getAttribute("data-category");
           renderProducts();
@@ -1422,10 +1615,15 @@
 
       if (btnToggleAdmin && adminSection) {
         btnToggleAdmin.addEventListener("click", () => {
+          if (adminRepoInput && ghRepo) adminRepoInput.value = ghRepo.value;
           adminSection.classList.remove("hidden");
           document.body.classList.add("overflow-hidden");
           refreshIcons();
         });
+      }
+
+      if (btnLogoutAdmin) {
+        btnLogoutAdmin.addEventListener("click", logoutAdmin);
       }
 
       if (btnCloseAdmin && adminSection) {
@@ -1437,18 +1635,18 @@
 
       if (btnUnlockAdmin) {
         btnUnlockAdmin.addEventListener("click", () => {
-          const pass = adminPassInput ? adminPassInput.value : "";
-          if (pass === "151515" || pass === "admin") {
-            isAdminUnlocked = true;
-            adminAuthBox.classList.add("hidden");
-            adminContent.classList.remove("hidden");
-            if (adminAuthMsg) adminAuthMsg.classList.add("hidden");
-            renderAdminTable();
-          } else {
-            if (adminAuthMsg) {
-              adminAuthMsg.textContent = "Password Salah!";
-              adminAuthMsg.classList.remove("hidden");
-            }
+          const tokenVal = adminTokenInput ? adminTokenInput.value : "";
+          const repoVal = adminRepoInput ? adminRepoInput.value : defaultGhConfig.repo;
+          verifyAndLoginWithGithubToken(tokenVal, repoVal);
+        });
+      }
+
+      if (adminTokenInput) {
+        adminTokenInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const repoVal = adminRepoInput ? adminRepoInput.value : defaultGhConfig.repo;
+            verifyAndLoginWithGithubToken(adminTokenInput.value, repoVal);
           }
         });
       }
@@ -1473,10 +1671,15 @@
       if (projectForm) {
         projectForm.addEventListener("submit", (e) => {
           e.preventDefault();
+          if (!isAdminUnlocked) {
+            showToast("Silakan login Admin dengan GitHub Token terlebih dahulu.");
+            return;
+          }
+
           const id = editProjectId ? editProjectId.value : "";
           const type = activeAdminTab;
           const title = inputTitle ? inputTitle.value.trim() : "";
-          
+
           let category = "FL STUDIO";
           if (type === "MAIN") {
             category = inputCategory ? inputCategory.value : "FL STUDIO";
@@ -1489,7 +1692,6 @@
           const size = (type === "PLUGINS" || type === "LIMITED" || type === "SAMPLE") ? "" : (inputSize ? inputSize.value.trim() : "");
           const downloadUrl = inputUrl ? inputUrl.value.trim() : "";
           const audioUrl = type === "SAMPLE" ? (inputAudioUrl ? inputAudioUrl.value.trim() : "") : "";
-          
           const coverArt = type === "SAMPLE" ? defaultWaveAudioSvg : (inputCoverUrl ? inputCoverUrl.value.trim() : "");
 
           if (id) {
@@ -1562,16 +1764,16 @@
       adminFilterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           adminFilterBtns.forEach((b) => {
-            b.classList.remove("bg-white", "text-black", "bg-amber-400", "bg-purple-400", "bg-emerald-400");
-            b.classList.add("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
+            b.classList.remove("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black", "bg-amber-400", "bg-purple-400", "bg-emerald-400");
+            b.classList.add("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
           });
-          btn.classList.remove("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
-          
+          btn.classList.remove("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
+
           const cat = btn.getAttribute("data-cat");
           if (cat === "TOOLS") btn.classList.add("bg-amber-400", "text-black");
           else if (cat === "PLUGINS") btn.classList.add("bg-purple-400", "text-black");
           else if (cat === "SAMPLE") btn.classList.add("bg-emerald-400", "text-black");
-          else btn.classList.add("bg-white", "text-black");
+          else btn.classList.add("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black");
 
           adminCurrentCat = cat;
           renderAdminTable();
@@ -1605,29 +1807,27 @@
         showToast("Minimal harus ada 1 kategori sample!");
         return;
       }
-      if (confirm(`Hapus kategori "${catName}"? Sample dengan kategori ini akan dipindahkan ke kategori pertama.`)) {
-        const fallbackCat = sampleCategories.find(c => c !== catName) || "Other";
-        sampleCategories = sampleCategories.filter(c => c !== catName);
-        
-        projectsData.forEach(p => {
-          if (p.isSample && p.category === catName) {
-            p.category = fallbackCat;
-          }
-        });
+      const fallbackCat = sampleCategories.find(c => c !== catName) || "Other";
+      sampleCategories = sampleCategories.filter(c => c !== catName);
 
-        if (currentSampleCategory === catName) {
-          currentSampleCategory = "ALL";
+      projectsData.forEach(p => {
+        if (p.isSample && p.category === catName) {
+          p.category = fallbackCat;
         }
+      });
 
-        saveSampleCategories();
-        saveToLocalStorage();
-        updateCounts();
-        renderSampleCategoryFilters();
-        renderSampleCategoryDropdown();
-        renderSampleCategoryManagerList();
-        renderProducts();
-        showToast(`Kategori "${catName}" berhasil dihapus.`);
+      if (currentSampleCategory === catName) {
+        currentSampleCategory = "ALL";
       }
+
+      saveSampleCategories();
+      saveToLocalStorage();
+      updateCounts();
+      renderSampleCategoryFilters();
+      renderSampleCategoryDropdown();
+      renderSampleCategoryManagerList();
+      renderProducts();
+      showToast(`Kategori "${catName}" dihapus.`);
     }
 
     function renderSampleCategoryManagerList() {
@@ -1636,14 +1836,14 @@
 
       sampleCategories.forEach(cat => {
         const badgeEl = document.createElement("div");
-        badgeEl.className = "flex items-center gap-2 px-3 py-1.5 bg-zinc-900 border border-zinc-800 rounded-xl text-xs font-mono text-zinc-200";
+        badgeEl.className = "flex items-center gap-2 px-3 py-1.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-xs font-mono text-zinc-800 dark:text-zinc-200";
         badgeEl.innerHTML = `
           <span>${cat}</span>
           <div class="flex items-center gap-1.5 ml-2">
-            <button type="button" onclick="editSampleCategory('${cat}')" class="text-blue-400 hover:text-blue-300 p-0.5" title="Edit Kategori">
+            <button type="button" onclick="editSampleCategory('${cat}')" class="text-blue-600 dark:text-blue-400 hover:opacity-80 p-0.5" title="Edit Kategori">
               <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
             </button>
-            <button type="button" onclick="deleteSampleCategory('${cat}')" class="text-red-400 hover:text-red-300 p-0.5" title="Hapus Kategori">
+            <button type="button" onclick="deleteSampleCategory('${cat}')" class="text-red-600 dark:text-red-400 hover:opacity-80 p-0.5" title="Hapus Kategori">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -1670,11 +1870,11 @@
     function renderSampleCategoryFilters() {
       const container = document.getElementById("sampleCategoryFilter");
       if (!container) return;
-      
+
       const sampleProducts = projectsData.filter((p) => p.isSample);
 
       let html = `
-        <button data-sample-cat="ALL" class="sample-filter-btn ${currentSampleCategory === 'ALL' ? 'active bg-white text-black shadow-lg shadow-white/10' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800'} px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 cursor-pointer flex-shrink-0">
+        <button type="button" data-sample-cat="ALL" class="sample-filter-btn ${currentSampleCategory === 'ALL' ? 'active bg-zinc-900 dark:bg-white text-white dark:text-black shadow-lg' : 'bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-800'} px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 cursor-pointer flex-shrink-0">
           SEMUA (<span id="sampleCountAll">${sampleProducts.length}</span>)
         </button>
       `;
@@ -1683,7 +1883,7 @@
         const count = sampleProducts.filter(p => p.category === cat).length;
         const isActive = currentSampleCategory === cat;
         html += `
-          <button data-sample-cat="${cat}" class="sample-filter-btn ${isActive ? 'active bg-white text-black shadow-lg shadow-white/10' : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800'} px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 cursor-pointer flex-shrink-0">
+          <button type="button" data-sample-cat="${cat}" class="sample-filter-btn ${isActive ? 'active bg-zinc-900 dark:bg-white text-white dark:text-black shadow-lg' : 'bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white border border-zinc-200 dark:border-zinc-800'} px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all duration-200 cursor-pointer flex-shrink-0">
             ${cat} (<span>${count}</span>)
           </button>
         `;
@@ -1695,11 +1895,11 @@
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
           buttons.forEach((b) => {
-            b.classList.remove("bg-white", "text-black", "shadow-lg", "shadow-white/10");
-            b.classList.add("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
+            b.classList.remove("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black", "shadow-lg");
+            b.classList.add("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
           });
-          btn.classList.remove("bg-zinc-900", "text-zinc-400", "border", "border-zinc-800");
-          btn.classList.add("bg-white", "text-black", "shadow-lg", "shadow-white/10");
+          btn.classList.remove("bg-white", "dark:bg-zinc-900", "text-zinc-600", "dark:text-zinc-400", "border", "border-zinc-200", "dark:border-zinc-800");
+          btn.classList.add("bg-zinc-900", "dark:bg-white", "text-white", "dark:text-black", "shadow-lg");
 
           currentSampleCategory = btn.getAttribute("data-sample-cat");
           renderProducts();
@@ -1710,9 +1910,9 @@
     function updateTabButtonsUI(activeTab) {
       [tabMainProduct, tabLimitedEdition, tabPlugins, tabSamplePasaran].forEach(tab => {
         if (!tab) return;
-        tab.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-white transition cursor-pointer";
+        tab.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800 hover:text-zinc-900 dark:hover:text-white transition cursor-pointer";
       });
-      activeTab.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-white text-black transition cursor-pointer";
+      activeTab.className = "px-4 py-2 rounded-xl text-xs font-mono font-bold bg-zinc-900 dark:bg-white text-white dark:text-black transition cursor-pointer";
     }
 
     function calculateTotalCartSize() {
@@ -1772,7 +1972,7 @@
       if (!token || !repo) {
         if (ghSyncStatus) {
           ghSyncStatus.textContent = "Error: Token dan Repo GitHub wajib diisi!";
-          ghSyncStatus.className = "text-xs font-mono mt-1 text-red-400";
+          ghSyncStatus.className = "text-xs font-mono mt-1 text-red-500 dark:text-red-400";
           ghSyncStatus.classList.remove("hidden");
         }
         return;
@@ -1780,7 +1980,7 @@
 
       if (ghSyncStatus) {
         ghSyncStatus.textContent = "Sedang menyinkronkan data ke GitHub...";
-        ghSyncStatus.className = "text-xs font-mono mt-1 text-yellow-400";
+        ghSyncStatus.className = "text-xs font-mono mt-1 text-amber-600 dark:text-yellow-400";
         ghSyncStatus.classList.remove("hidden");
       }
 
@@ -1791,7 +1991,7 @@
           "Accept": "application/vnd.github.v3+json",
           "User-Agent": "arisplrfifteen-App"
         };
-        
+
         let sha = "";
         try {
           const getRes = await fetch(url, { headers });
@@ -1819,7 +2019,7 @@
         if (putRes.ok) {
           if (ghSyncStatus) {
             ghSyncStatus.textContent = "Berhasil update data ke GitHub!";
-            ghSyncStatus.className = "text-xs font-mono mt-1 text-green-400";
+            ghSyncStatus.className = "text-xs font-mono mt-1 text-emerald-600 dark:text-green-400";
           }
         } else {
           const errData = await putRes.json();
@@ -1828,7 +2028,7 @@
       } catch (err) {
         if (ghSyncStatus) {
           ghSyncStatus.textContent = `Error: ${err.message}`;
-          ghSyncStatus.className = "text-xs font-mono mt-1 text-red-400";
+          ghSyncStatus.className = "text-xs font-mono mt-1 text-red-500 dark:text-red-400";
         }
       }
     }
@@ -1836,6 +2036,7 @@
     async function initData() {
       initVisitorCounter();
       initDomElements();
+      initTheme();
       setupEventListeners();
       loadSampleCategories();
       loadPromoConfig();
@@ -1848,10 +2049,15 @@
         } catch (e) {}
       }
 
-      if (ghToken) ghToken.value = currentGhConfig.token || "";
+      const sessionToken = sessionStorage.getItem("arisplrfifteen_gh_admin_token");
+      if (ghToken) ghToken.value = sessionToken || currentGhConfig.token || "";
       if (ghRepo) ghRepo.value = currentGhConfig.repo;
       if (ghBranch) ghBranch.value = currentGhConfig.branch;
       if (ghPath) ghPath.value = currentGhConfig.path;
+
+      if (sessionToken) {
+        verifyAndLoginWithGithubToken(sessionToken, currentGhConfig.repo);
+      }
 
       try {
         const res = await fetch(`./projects.json?t=${Date.now()}`);
@@ -1864,7 +2070,7 @@
       } catch (e) {
         loadFromLocalStorage();
       }
-      
+
       updateCounts();
       renderSampleCategoryFilters();
       renderSampleCategoryDropdown();
@@ -1910,20 +2116,20 @@
         const displayCategory = item.isLimited ? "Tools" : item.isPlugin ? "Plugins" : item.isSample ? `Sample (${item.category || 'WAV'})` : (item.category === "FL STUDIO" ? "FLP" : item.category === "FL MOBILE" ? "FLM" : item.category);
 
         const cartItemEl = document.createElement("div");
-        cartItemEl.className = "flex items-center justify-between p-3 bg-zinc-900/90 border border-zinc-800/80 rounded-2xl gap-3";
+        cartItemEl.className = "flex items-center justify-between p-3 bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800/80 rounded-2xl gap-3";
         cartItemEl.innerHTML = `
           <div class="flex items-center gap-3 overflow-hidden">
-            <img src="${imageSrc}" class="w-12 h-12 rounded-xl object-cover bg-zinc-800 border border-zinc-800 flex-shrink-0" onerror="this.src='${fallbackImageSvg}'">
+            <img src="${imageSrc}" class="w-12 h-12 rounded-xl object-cover bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-800 flex-shrink-0" onerror="this.src='${fallbackImageSvg}'">
             <div class="truncate">
-              <h4 class="text-xs font-bold text-white truncate">${item.title}</h4>
-              <p class="text-[10px] text-zinc-400 font-mono">${displayCategory} ${item.size ? '• ' + item.size : ''}</p>
+              <h4 class="text-xs font-bold text-zinc-900 dark:text-white truncate">${item.title}</h4>
+              <p class="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono">${displayCategory} ${item.size ? '• ' + item.size : ''}</p>
             </div>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
-            <a href="${item.downloadUrl}" target="_blank" class="p-2 bg-white text-black rounded-xl hover:bg-zinc-200 text-xs font-bold flex items-center gap-1">
+            <a href="${item.downloadUrl}" target="_blank" class="p-2 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-xl hover:opacity-90 text-xs font-bold flex items-center gap-1">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
             </a>
-            <button onclick="removeFromCart('${item.id}')" class="p-2 bg-zinc-800 text-zinc-400 hover:text-red-400 rounded-xl transition">
+            <button type="button" onclick="removeFromCart('${item.id}')" class="p-2 bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-red-500 dark:hover:text-red-400 rounded-xl transition">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -1980,16 +2186,16 @@
         limitedItems.forEach((project) => {
           const imageSrc = project.coverArt ? project.coverArt : fallbackImageRectSvg;
           const cardHtml = `
-            <div class="product-card animate-light-sweep bg-zinc-950/90 border border-amber-500/20 hover:border-amber-500/50 rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 group flex-shrink-0 w-[260px] sm:w-[280px] snap-start">
+            <div class="product-card bg-white dark:bg-zinc-950/90 border border-amber-500/30 dark:border-amber-500/20 hover:border-amber-500/60 rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 group flex-shrink-0 w-[260px] sm:w-[280px] snap-start">
               <div>
-                <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-zinc-900 border border-zinc-800">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <img src="${imageSrc}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='${fallbackImageRectSvg}'">
                   <div class="absolute top-2 left-2">
-                    <span class="px-2 py-0.5 bg-amber-500/90 backdrop-blur-md text-[9px] font-mono font-extrabold tracking-wider text-black rounded-full shadow-lg">Tools</span>
+                    <span class="px-2 py-0.5 bg-amber-400 text-[9px] font-mono font-extrabold tracking-wider text-black rounded-full shadow-lg">Tools</span>
                   </div>
                 </div>
                 <div class="px-0.5 mb-3">
-                  <h3 class="font-extrabold text-xs sm:text-sm text-white group-hover:text-amber-300 transition-colors duration-200 line-clamp-1 mb-0.5">${project.title}</h3>
+                  <h3 class="font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-300 transition-colors duration-200 line-clamp-1 mb-0.5">${project.title}</h3>
                   <p class="text-[11px] text-zinc-500 font-mono">Direct Link Only</p>
                 </div>
               </div>
@@ -2014,16 +2220,16 @@
         pluginItems.forEach((project) => {
           const imageSrc = project.coverArt ? project.coverArt : fallbackImageRectSvg;
           const cardHtml = `
-            <div class="product-card animate-light-sweep bg-zinc-950/90 border border-purple-500/20 hover:border-purple-500/50 rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 group flex-shrink-0 w-[260px] sm:w-[280px] snap-start">
+            <div class="product-card bg-white dark:bg-zinc-950/90 border border-purple-500/30 dark:border-purple-500/20 hover:border-purple-500/60 rounded-2xl overflow-hidden flex flex-col justify-between p-3.5 group flex-shrink-0 w-[260px] sm:w-[280px] snap-start">
               <div>
-                <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-zinc-900 border border-zinc-800">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden mb-3 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                   <img src="${imageSrc}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" onerror="this.src='${fallbackImageRectSvg}'">
                   <div class="absolute top-2 left-2">
-                    <span class="px-2 py-0.5 bg-purple-500/90 backdrop-blur-md text-[9px] font-mono font-extrabold tracking-wider text-white rounded-full shadow-lg">Plugin</span>
+                    <span class="px-2 py-0.5 bg-purple-500 text-[9px] font-mono font-extrabold tracking-wider text-white rounded-full shadow-lg">Plugin</span>
                   </div>
                 </div>
                 <div class="px-0.5 mb-3">
-                  <h3 class="font-extrabold text-xs sm:text-sm text-white group-hover:text-purple-300 transition-colors duration-200 line-clamp-1 mb-0.5">${project.title}</h3>
+                  <h3 class="font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors duration-200 line-clamp-1 mb-0.5">${project.title}</h3>
                   <p class="text-[11px] text-zinc-500 font-mono">Direct Link Only</p>
                 </div>
               </div>
@@ -2053,26 +2259,26 @@
         sampleEmptyState.classList.add("hidden");
         sampleItems.forEach((project) => {
           const cardHtml = `
-            <div 
+            <div
               onclick="openModal('${project.id}')"
-              class="flex items-center justify-between p-3 bg-zinc-900/40 hover:bg-zinc-800/70 border border-zinc-800/60 hover:border-zinc-700 rounded-xl transition cursor-pointer group"
+              class="flex items-center justify-between p-3 bg-white dark:bg-zinc-900/40 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-800/60 hover:border-zinc-300 dark:hover:border-zinc-700 rounded-xl transition cursor-pointer group"
             >
               <div class="overflow-hidden pr-3">
-                <h3 class="font-bold text-xs sm:text-sm text-white group-hover:text-emerald-400 transition-colors truncate mb-1">${project.title}</h3>
+                <h3 class="font-bold text-xs sm:text-sm text-zinc-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors truncate mb-1">${project.title}</h3>
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 bg-purple-500/15 text-purple-400 border border-purple-500/30 text-[9px] font-mono font-bold rounded flex items-center gap-1">
+                  <span class="px-2 py-0.5 bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30 text-[9px] font-mono font-bold rounded flex items-center gap-1">
                     <i data-lucide="audio-lines" class="w-3 h-3"></i> WAV
                   </span>
-                  <span class="text-[11px] font-mono text-zinc-400 truncate">${project.category || 'SAMPLE'}</span>
+                  <span class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 truncate">${project.category || 'SAMPLE'}</span>
                 </div>
               </div>
 
-              <a 
-                href="${project.downloadUrl}" 
-                target="_blank" 
+              <a
+                href="${project.downloadUrl}"
+                target="_blank"
                 rel="noopener noreferrer"
                 onclick="event.stopPropagation()"
-                class="p-2 text-zinc-400 hover:text-white transition rounded-lg hover:bg-zinc-800 flex-shrink-0"
+                class="p-2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition rounded-lg hover:bg-zinc-200 dark:hover:bg-zinc-800 flex-shrink-0"
                 title="Download"
               >
                 <i data-lucide="download" class="w-4 h-4"></i>
@@ -2082,7 +2288,7 @@
           sampleGrid.insertAdjacentHTML("beforeend", cardHtml);
         });
       }
-      
+
       const mainProducts = projectsData.filter((p) => !p.isLimited && !p.isPlugin && !p.isSample);
       const filtered = mainProducts.filter((item) => {
         const itemCat = item.category === "FL STUDIO" ? "FLP" : item.category === "FL MOBILE" ? "FLM" : item.category;
@@ -2101,27 +2307,27 @@
           const displayCategory = project.category === "FL STUDIO" ? "FLP" : project.category === "FL MOBILE" ? "FLM" : project.category;
 
           const cardHtml = `
-            <div class="product-card animate-light-sweep bg-zinc-950/90 border border-zinc-800/80 rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 group">
+            <div class="product-card bg-white dark:bg-zinc-950/90 border border-zinc-200 dark:border-zinc-800/80 rounded-3xl overflow-hidden flex flex-col justify-between p-4 sm:p-5 group">
               <div class="cursor-pointer" onclick="openModal('${project.id}')">
-                <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 bg-zinc-900 border border-zinc-800/60">
+                <div class="relative w-full aspect-square rounded-2xl overflow-hidden mb-4 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/60">
                   <img src="${imageSrc}" alt="${project.title}" class="w-full h-full object-cover grayscale transition-transform duration-500 group-hover:scale-105 group-hover:grayscale-0" loading="lazy" onerror="this.src='${fallbackImageSvg}'">
 
                   <div class="absolute bottom-3 right-3 flex items-center gap-1.5">
-                    <span class="px-2.5 py-1 bg-black/80 backdrop-blur-md text-[10px] font-mono font-bold text-zinc-300 rounded-full border border-zinc-800">${project.size}</span>
+                    <span class="px-2.5 py-1 bg-black/80 backdrop-blur-md text-[10px] font-mono font-bold text-zinc-200 rounded-full border border-zinc-700">${project.size}</span>
                   </div>
                 </div>
                 <div class="px-1 mb-4">
-                  <h3 class="font-extrabold text-xs sm:text-sm text-white group-hover:text-white transition-colors duration-200 line-clamp-2 leading-snug mb-1">${project.title}</h3>
-                  <p class="text-xs text-zinc-400 font-mono"><span>${displayCategory}</span></p>
+                  <h3 class="font-extrabold text-xs sm:text-sm text-zinc-900 dark:text-white transition-colors duration-200 line-clamp-2 leading-snug mb-1">${project.title}</h3>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400 font-mono"><span>${displayCategory}</span></p>
                 </div>
               </div>
 
               <div class="flex gap-2">
-                <button onclick="addToCart('${project.id}')" class="flex-1 py-1 px-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-white font-bold text-[10px] tracking-wider rounded-xl transition duration-200 flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
+                <button type="button" onclick="addToCart('${project.id}')" class="flex-1 py-1.5 px-2 bg-zinc-100 dark:bg-zinc-900 hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-white font-bold text-[10px] tracking-wider rounded-xl transition duration-200 flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer">
                   <i data-lucide="shopping-cart" class="w-3 h-3"></i>
                   <span>Keranjang</span>
                 </button>
-                <button onclick="openModal('${project.id}')" class="py-1 px-2 bg-white hover:bg-zinc-200 text-black font-extrabold text-[10px] tracking-wider rounded-xl transition duration-200 flex items-center justify-center gap-1 group/btn shadow-md shadow-white/5 cursor-pointer">
+                <button type="button" onclick="openModal('${project.id}')" class="py-1.5 px-2.5 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 text-white dark:text-black font-extrabold text-[10px] tracking-wider rounded-xl transition duration-200 flex items-center justify-center gap-1 group/btn shadow-md cursor-pointer">
                   <span>LIHAT</span>
                   <i data-lucide="arrow-right" class="w-3 h-3 transition-transform group-hover/btn:translate-x-0.5"></i>
                 </button>
@@ -2132,7 +2338,7 @@
           productGrid.insertAdjacentHTML("beforeend", cardHtml);
         });
       }
-      
+
       if (isAdminUnlocked) renderAdminTable();
       refreshIcons();
     }
@@ -2175,12 +2381,12 @@
       adminTableBody.innerHTML = "";
 
       const filteredAdminData = projectsData.filter((item) => {
-        const itemCat = item.isLimited 
-          ? "TOOLS" 
-          : item.isPlugin 
-          ? "PLUGINS" 
-          : item.isSample 
-          ? "SAMPLE" 
+        const itemCat = item.isLimited
+          ? "TOOLS"
+          : item.isPlugin
+          ? "PLUGINS"
+          : item.isSample
+          ? "SAMPLE"
           : (item.category === "FL STUDIO" ? "FLP" : item.category === "FL MOBILE" ? "FLM" : item.category);
 
         const matchesCat = adminCurrentCat === "ALL" || itemCat === adminCurrentCat;
@@ -2191,28 +2397,28 @@
 
       filteredAdminData.forEach((item) => {
         const imgThumb = item.isSample ? defaultWaveAudioSvg : (item.coverArt ? item.coverArt : ((item.isLimited || item.isPlugin) ? fallbackImageRectSvg : fallbackImageSvg));
-        const displayCategory = item.isLimited 
-          ? "Tools" 
-          : item.isPlugin 
-          ? "Plugins" 
-          : item.isSample 
-          ? `Sample (${item.category || 'WAV'})` 
+        const displayCategory = item.isLimited
+          ? "Tools"
+          : item.isPlugin
+          ? "Plugins"
+          : item.isSample
+          ? `Sample (${item.category || 'WAV'})`
           : (item.category === "FL STUDIO" ? "FLP" : item.category === "FL MOBILE" ? "FLM" : item.category);
 
         const tr = document.createElement("tr");
-        tr.className = "hover:bg-zinc-900/85 transition-colors border-b border-zinc-800/60";
+        tr.className = "hover:bg-zinc-100/80 dark:hover:bg-zinc-900/85 transition-colors border-b border-zinc-200/80 dark:border-zinc-800/60";
         tr.innerHTML = `
           <td class="p-2.5 pl-4 align-middle">
-            <img src="${imgThumb}" class="w-9 h-7 rounded object-cover bg-zinc-800 border border-zinc-800" onerror="this.src='${fallbackImageSvg}'">
+            <img src="${imgThumb}" class="w-9 h-7 rounded object-cover bg-zinc-200 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-800" onerror="this.src='${fallbackImageSvg}'">
           </td>
-          <td class="p-2.5 font-bold text-white max-w-[120px] truncate align-middle" title="${item.title}">${item.title}</td>
+          <td class="p-2.5 font-bold text-zinc-900 dark:text-white max-w-[120px] truncate align-middle" title="${item.title}">${item.title}</td>
           <td class="p-2.5 align-middle">
-            <span class="px-2 py-0.5 rounded text-[10px] ${item.isLimited ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : item.isPlugin ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : item.isSample ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-zinc-800 text-zinc-300'}">${displayCategory}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] ${item.isLimited ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30' : item.isPlugin ? 'bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/30' : item.isSample ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${displayCategory}</span>
           </td>
           <td class="p-2.5 text-right pr-4 whitespace-nowrap align-middle">
             <div class="flex items-center justify-end gap-2">
-              <button onclick="editProject('${item.id}')" class="text-blue-400 hover:text-blue-300 font-bold text-[11px] transition cursor-pointer">Edit</button>
-              <button onclick="deleteProject('${item.id}')" class="text-red-400 hover:text-red-300 font-bold text-[11px] transition cursor-pointer">Hapus</button>
+              <button type="button" onclick="editProject('${item.id}')" class="text-blue-600 dark:text-blue-400 hover:underline font-bold text-[11px] transition cursor-pointer">Edit</button>
+              <button type="button" onclick="deleteProject('${item.id}')" class="text-red-600 dark:text-red-400 hover:underline font-bold text-[11px] transition cursor-pointer">Hapus</button>
             </div>
           </td>
         `;
@@ -2254,12 +2460,15 @@
     }
 
     function deleteProject(id) {
-      if (confirm("Apakah Anda yakin ingin menghapus produk ini?")) {
-        projectsData = projectsData.filter((p) => p.id !== id);
-        saveToLocalStorage();
-        updateCounts();
-        renderProducts();
+      if (!isAdminUnlocked) {
+        showToast("Silakan login Admin terlebih dahulu.");
+        return;
       }
+      projectsData = projectsData.filter((p) => p.id !== id);
+      saveToLocalStorage();
+      updateCounts();
+      renderProducts();
+      showToast("Produk dihapus.");
     }
 
     function resetForm() {
